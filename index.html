@@ -1,8 +1,11 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#205342"><meta name="referrer" content="no-referrer"><title>Семейный задачник</title><style>body{margin:0;background:#eeece4}@media screen and (min-width:800px){body{padding:16px}}</style><style>#family-plan .cloud-note{grid-column:2/-1;font:12px 'Segoe UI',sans-serif;color:#456a59;max-width:100%;overflow-wrap:anywhere}
+#family-plan[data-weekly] .qr-open{display:none}
+#xhome .qr-video{width:100%;max-height:48vh;object-fit:contain;border-radius:14px;background:#173c33}
 #family-plan[data-weekly] :is(.sync-open,.sync-update){display:none}
 #xhome .sync-choice{font:14px/1.4 'Segoe UI',sans-serif;white-space:normal;overflow-wrap:anywhere;text-align:left}
 #xhome .sync-choice[aria-pressed=true]{background:#205342;color:white}
-@media print{#family-plan .cloud-note{display:none!important}}</style><body><div id="compare-panels" lang="ru">
+@media print{#family-plan .cloud-note{display:none!important}}
+</style><body><script src="./jsQR.js"></script><div id="compare-panels" lang="ru">
  <label>Панель
   <select aria-label="Вариант панели">
    <option value="title">Заголовок с выбором</option>
@@ -3898,6 +3901,132 @@ if('serviceWorker' in navigator&&location.protocol!=='file:'){
   }
   showUpdate();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',showUpdate))
  }).catch(()=>{statusNote.title='Не удалось включить автономный режим'})
+}
+
+// Чтение QR выполняется на устройстве. На сайт попадает только код программы.
+xb(blendNav,'Сканировать QR',openQR,'qr-open');
+let qrStream=null,qrTimer=0;
+function stopQR(){
+ clearTimeout(qrTimer);
+ qrStream?.getTracks().forEach(track=>track.stop());
+ qrStream=null;
+}
+xdlg.addEventListener('close',stopQR);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopQR()});
+window.addEventListener('pagehide',stopQR);
+
+async function decodeTasks(text){
+ const match=/^FD1:([A-Za-z0-9_-]{1,2500})$/.exec(text);
+ if(!match)throw Error('Это не QR-код семейного задачника.');
+ const bytes=Uint8Array.from(atob(match[1].replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+ const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+ const utf8=new TextDecoder('utf-8',{fatal:true});
+ let json='',length=0;
+ while(true){
+  const part=await reader.read();
+  if(part.done)break;
+  length+=part.value.length;
+  if(length>32000){await reader.cancel();throw Error('Слишком большой список.')}
+  json+=utf8.decode(part.value,{stream:true});
+ }
+ const items=JSON.parse(json+utf8.decode());
+ if(!Array.isArray(items)||!items.length||items.length>100)throw Error('Проверь список в QR-коде.');
+ const result=[];
+ for(const item of items){
+  if(!Array.isArray(item)||item.length!==4)throw Error('Неверная запись в QR-коде.');
+  const [title,due,benefit,done]=item;
+  if(typeof title!=='string'||!title.trim()||title.length>300||!isoDay(due)||![0,1,2,3].includes(benefit)||![0,1].includes(done))throw Error('Неверная запись в QR-коде.');
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(item)));
+  const copyId=Array.from(new Uint8Array(digest).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
+  const task={title,due,benefit,done:!!done,copyId,kind:0,who:0,day:0};
+  if(task.done)task.completedDay=due;
+  result.push(task);
+ }
+ if(!validList(result))throw Error('В QR-коде есть повторяющиеся или неверные дела.');
+ return result;
+}
+
+function showQRTasks(tasks){
+ const p=panel('Дела из QR-кода');
+ const pending=tasks.filter(task=>!rows.some(r=>r.copyId===task.copyId||
+   (r.kind===0&&r.who===0&&r.due===task.due&&normTitle(r.title)===normTitle(task.title))));
+ const completed=pending.filter(r=>r.done);
+ xnote(p,'Открытых дел — '+(pending.length-completed.length)+' · Выполненных — '+completed.length);
+ if(tasks.length!==pending.length)hint(p,'Уже в списке — '+(tasks.length-pending.length));
+ if(!pending.length)return;
+ const action=xb(p,'Добавить '+pastCount(pending.length,'дело','дела','дел'),()=>{
+  try{
+   const history=readRecovery();
+   history.beforeReplace=packet();
+   commitList(rows.concat(pending),history);
+   xdlg.close();mode=5;dayPage=0;onlyStars=false;render();
+  }catch(e){warnX(p,e.message)}
+ },'xgo');
+ const list=xe(p,'div','bk-list');
+ for(const t of pending){
+  const line=xe(list,'div','bk-line');
+  xe(line,'strong','',t.title);
+  xe(line,'p','',(t.done?'✓ Выполнено ':'Срок ')+stamp(t.due)+' · '+recipientLabel(0,t.benefit));
+ }
+ action.focus({preventScroll:true});
+}
+
+function openQR(){
+ stopQR();
+ const p=panel('Сканировать QR');
+ const status=hint(p,'Наведи камеру на весь QR-код или выбери его изображение.');
+ status.setAttribute('role','status');
+ const video=xe(p,'video','qr-video');
+ video.hidden=true;video.playsInline=true;video.muted=true;
+ const canvas=document.createElement('canvas');
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const input=xe(p,'input');input.type='file';input.accept='image/*';input.hidden=true;
+ const buttons=xr(p);
+ let busy=false;
+ const active=()=>xdlg.open&&p.isConnected;
+ async function read(image,width,height){
+  if(!width||!height||busy)return false;
+  const ratio=Math.min(1,1800/Math.max(width,height));
+  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  const frame=ctx.getImageData(0,0,canvas.width,canvas.height);
+  const code=jsQR(frame.data,frame.width,frame.height,{inversionAttempts:'dontInvert'});
+  if(!code)return false;
+  busy=true;stopQR();video.hidden=true;
+  try{
+   const tasks=await decodeTasks(code.data);
+   if(active())showQRTasks(tasks);
+  }catch(e){if(active())status.textContent='Не удалось прочитать список. Проверь QR-код и попробуй снова.'}
+  finally{busy=false}
+  return true;
+ }
+ async function scan(){
+  if(!active()||!qrStream)return;
+  if(!await read(video,video.videoWidth,video.videoHeight)&&active()&&qrStream)qrTimer=setTimeout(scan,350);
+ }
+ const camera=xb(buttons,'Включить камеру',async()=>{
+  if(busy)return;
+  stopQR();camera.disabled=true;
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+   if(!active()||document.hidden){stream.getTracks().forEach(track=>track.stop());return}
+   qrStream=stream;video.srcObject=stream;video.hidden=false;await video.play();
+   status.textContent='Держи QR целиком в кадре. При необходимости приблизь телефон.';
+   await scan();
+  }catch(e){stopQR();video.hidden=true;status.textContent='Камера недоступна. Разреши доступ или выбери изображение QR-кода.'}
+  finally{camera.disabled=false}
+ },'xgo');
+ xb(buttons,'Выбрать изображение',()=>{stopQR();video.hidden=true;input.click()});
+ input.onchange=async()=>{
+  const file=input.files[0];input.value='';
+  if(!file)return;
+  const url=URL.createObjectURL(file);
+  try{
+   const image=new Image();image.src=url;await image.decode();
+   if(active()&&!await read(image,image.naturalWidth,image.naturalHeight))status.textContent='QR не найден. Выбери изображение с целым кодом.';
+  }catch(e){status.textContent='Не удалось открыть изображение.'}
+  finally{URL.revokeObjectURL(url)}
+ };
 }
 
 })();

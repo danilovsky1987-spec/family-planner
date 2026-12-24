@@ -1,5 +1,5 @@
-const prefix='family-day-'+self.registration.scope+'-',cacheName=prefix+'82e9f93549f43776';
-const files=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const prefix='family-day-'+self.registration.scope+'-',cacheName=prefix+'6d4e8caab28042c2';
+const files=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./jsQR.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==cacheName)await caches.delete(k);
