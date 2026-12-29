@@ -1,7 +1,7 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#205342"><meta name="referrer" content="no-referrer"><title>Семейный задачник</title><style>body{margin:0;background:#eeece4}@media screen and (min-width:800px){body{padding:16px}}</style><style>#family-plan .cloud-note{grid-column:2/-1;font:12px 'Segoe UI',sans-serif;color:#456a59;max-width:100%;overflow-wrap:anywhere}
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><meta name="theme-color" content="#205342"><meta name="referrer" content="no-referrer"><meta name="planner-build" content="ae016dc72d4ebd06"><title>Семейный задачник</title><style>body{margin:0;background:#eeece4}@media screen and (min-width:800px){body{padding:16px}}</style><style>#family-plan .cloud-note{grid-column:2/-1;font:12px 'Segoe UI',sans-serif;color:#456a59;max-width:100%;overflow-wrap:anywhere}
 #family-plan[data-weekly] .qr-open{display:none}
 #xhome .qr-video{width:100%;max-height:48vh;object-fit:contain;border-radius:14px;background:#173c33}
-#family-plan[data-weekly] :is(.sync-open,.sync-update){display:none}
+#family-plan[data-weekly] .sync-open{display:none}
 #xhome .sync-choice{font:14px/1.4 'Segoe UI',sans-serif;white-space:normal;overflow-wrap:anywhere;text-align:left}
 #xhome .sync-choice[aria-pressed=true]{background:#205342;color:white}
 @media print{#family-plan .cloud-note{display:none!important}}
@@ -4732,7 +4732,7 @@ function describe(v){
  return [v.title,pastOwners[v.who],forNames[recipient(v)],v.due,v.done?'Готово':'Открыто',v.important?'★':'',v.result,v.kind===1?Object.entries(v.weekLog.checks).map(([k,days])=>k+' '+days.map(d=>d?'✓':'–').join('')).join(', '):'',v.steps?.map(s=>s.name).join(', ')].filter(Boolean).join(' · ')
 }
 function disconnect(){
- generation++;auth=null;conflicts=[];localStorage.removeItem(authKey);clearTimeout(syncTimer);say('Только на устройстве')
+ generation++;auth=null;conflicts=[];localStorage.removeItem(authKey);clearTimeout(syncTimer);syncTimer=null;say('Только на устройстве')
 }
 function rememberLogin(owner,refresh,token){
  if(owner!==cloudConfig.owner||!refresh||!token)throw Error();
@@ -4754,10 +4754,10 @@ async function loginToken(session){
 }
 function syncChanged(){
  if(!auth)return;
- clearTimeout(syncTimer);
+ clearTimeout(syncTimer);syncTimer=null;
  if(conflicts.length){say('Нужно выбрать версию','Открой меню портрета → Синхронизация');return}
  say(navigator.onLine?'Сохраняю…':'Нет сети · сохранено здесь');
- syncTimer=setTimeout(()=>exchange(),1500)
+ syncTimer=setTimeout(()=>{syncTimer=null;exchange()},1500)
 }
 const sameData=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const emptyData=()=>({rows:[],extras:{stock:[]}});
@@ -4868,17 +4868,71 @@ window.addEventListener('storage',e=>{
 setInterval(()=>{if(!document.hidden)exchange()},20000);
 if(auth)exchange();
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
- navigator.serviceWorker.register('./sw.js').then(reg=>{
-  function showUpdate(){
-   if(!reg.waiting||!navigator.serviceWorker.controller||blendNav.querySelector('.sync-update'))return;
-   xb(blendNav,'Обновить приложение',()=>{
-    if(!reg.waiting)return;
-    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});
-    reg.waiting.postMessage('activate')
-   },'sync-update')
+ const workers=navigator.serviceWorker,release=document.querySelector('meta[name="planner-build"]').content;
+ const returnKey=key+'-release-return';
+ let registration,checking=false,target='',retryUpdate=0,reloading=false,previous=null;
+ // Only restore the view of this tab. Drafts, account details and tasks never go here.
+ try{
+  previous=JSON.parse(sessionStorage.getItem(returnKey));
+  sessionStorage.removeItem(returnKey)
+ }catch{}
+ if(previous?.to===release&&mode===5&&[0,1,2].includes(previous.page)){
+  if(previous.page!==dayPage)dayButtons[previous.page].click();
+  if(previous.history)document.querySelector('#days-exclusive .archive')?.click()
+ }
+ function editingPlanner(){
+  if(syncBusyUI()||root.classList.contains('portrait-open')||document.querySelector('#days-exclusive [data-entry]'))return true;
+  if(document.activeElement?.matches('textarea,select,input:not([type=checkbox]):not([type=radio]),[contenteditable=true]'))return true;
+  // The main draft still exists after the iPhone keyboard has been folded.
+  if(options.task.value||options.result.value||document.querySelector('#days-exclusive .writing textarea')?.value)return true;
+  return Array.from(document.querySelectorAll('.paper .sub-wrap input[type=text]')).some(field=>field.value)
+ }
+ function applyRelease(){
+  clearTimeout(retryUpdate);
+  if(!target||reloading||document.hidden||!navigator.onLine)return;
+  if(busy||retry||applyingCloud||(auth&&syncTimer)||conflicts.length||editingPlanner()){
+   retryUpdate=setTimeout(applyRelease,1000);return
   }
-  showUpdate();reg.addEventListener('updatefound',()=>reg.installing?.addEventListener('statechange',showUpdate))
- }).catch(()=>{statusNote.title='Не удалось включить автономный режим'})
+  // Protect against an intermediary returning the previous document on reload.
+  if(previous?.from===release&&previous.to===target&&Date.now()-previous.at<30000)return;
+  reloading=true;
+  try{
+   sessionStorage.setItem(returnKey,JSON.stringify({from:release,to:target,at:Date.now(),
+    page:mode===5?dayPage:null,history:!!document.querySelector('#days-exclusive.past-open')}))
+  }catch{}
+  location.reload()
+ }
+ function askVersion(){
+  try{workers.controller?.postMessage('planner:build')}catch{}
+ }
+ workers.addEventListener('message',event=>{
+  if(!workers.controller||event.source!==workers.controller||event.data?.type!=='planner:build')return;
+  const next=event.data.release;
+  if(typeof next!=='string'||!/^[a-f0-9]{16}$/.test(next))return;
+  target=next===release?'':next;
+  clearTimeout(retryUpdate);
+  if(target)retryUpdate=setTimeout(applyRelease,350)
+ });
+ workers.addEventListener('controllerchange',askVersion);
+ async function checkRelease(){
+  if(reloading||document.hidden||!navigator.onLine)return;
+  // A tab restored by Safari may have missed the controller change while suspended.
+  askVersion();
+  if(checking)return;
+  checking=true;
+  try{
+   registration??=await workers.register('./sw.js',{updateViaCache:'none'});
+   if(!registration.installing)await registration.update();
+   askVersion()
+  }catch{
+   // Stay on the cached release if the site cannot be reached. Retry on return.
+   if(!workers.controller)registration=null
+  }finally{checking=false}
+ }
+ window.addEventListener('online',checkRelease);
+ window.addEventListener('pageshow',event=>{if(event.persisted)checkRelease()});
+ document.addEventListener('visibilitychange',checkRelease);
+ checkRelease()
 }
 
 // Чтение QR выполняется на устройстве. На сайт попадает только код программы.
