@@ -1520,9 +1520,6 @@ dialog.mobile-add::backdrop{background:#173c3360}
 #family-plan #days-exclusive .shell .pin svg{width:16px;height:16px}
 #family-plan #days-exclusive .shell .pin:hover,#family-plan #days-exclusive .shell .pin[aria-pressed=true]{color:var(--warm)}
 #family-plan #days-exclusive .shell .pin[aria-pressed=true] svg{fill:currentColor}
-#family-plan #days-exclusive .shell .extra{width:100%;min-height:43px;border-top:1px solid var(--line);border-radius:0;color:var(--brush);font-size:13px;font-weight:600}
-#family-plan #days-exclusive .shell .extra:hover{background:var(--quiet)}
-#family-plan #days-exclusive .shell .extra svg{width:14px;height:14px}
 #family-plan #days-exclusive .shell button.free{width:100%;color:var(--hint);font-size:14px;min-height:87px}
 #family-plan #days-exclusive .shell button.free:hover{color:var(--day-accent)}
 #family-plan #days-exclusive .group .datum{color:var(--hint);font-size:11px;line-height:1.4;display:block;margin-top:4px}
@@ -1666,7 +1663,6 @@ dialog.mobile-add::backdrop{background:#173c3360}
  #family-plan #days-exclusive .shell .overview-stat{display:inline-flex;gap:8px;align-items:center}
  #family-plan #days-exclusive .shell .tray{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:13px}
  #family-plan #days-exclusive .shell .tray .m-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- #family-plan #days-exclusive .shell .tray:not(.is-history) .group:not(.selected){display:none}
  #family-plan #days-exclusive .shell .group-head{min-height:50px;padding:0 14px;gap:8px}
  #family-plan #days-exclusive .shell .group-head .cover-img,#family-plan #days-exclusive .shell .tray:not(.is-history) .group-head>svg{display:none}
  #family-plan #days-exclusive .shell .tray:not(.is-history) .group-head{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -1731,7 +1727,6 @@ dialog.mobile-add::backdrop{background:#173c3360}
 #family-plan #days-exclusive .shell .bottomline{margin-top:auto}
 #family-plan #days-exclusive .shell .archive{min-height:38px}
 #family-plan #days-exclusive.gold .shell .heading h1{text-wrap:balance}
-#family-plan #days-exclusive .shell .extra{min-height:44px}
 @media(min-width:835px){
  #family-plan #days-exclusive .shell .history-row{min-height:60px}
  #family-plan #days-exclusive.gold .scenery{min-height:230px}
@@ -1808,7 +1803,7 @@ dialog.mobile-add::backdrop{background:#173c3360}
  #family-plan #days-exclusive .shell .day-tail:empty{display:none}
  #family-plan #days-exclusive .shell .tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(10px,1.6vw,21px);margin:0 var(--pad) 18px;background:none;box-shadow:none;padding:0;border:none;min-width:0;width:auto;overflow:visible}
  #family-plan #days-exclusive .shell .tray>section.group{margin:0;display:block;min-width:0;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 14px #22392e05;background:var(--paper);padding:0;height:auto;overflow:hidden}
- #family-plan #days-exclusive .shell .group>:is(.note,h2,p),#family-plan #days-exclusive .shell .group .line[data-task]:is(.day-fold),#family-plan #days-exclusive .shell .group .line[data-task]>:is(canvas,.art,[data-picture]),#family-plan #days-exclusive .shell .group .line[data-task] .tag .for-person{display:none!important}
+ #family-plan #days-exclusive .shell .group>:is(.note,h2,p),#family-plan #days-exclusive .shell .group .line[data-task]>:is(canvas,.art,[data-picture]),#family-plan #days-exclusive .shell .group .line[data-task] .tag .for-person{display:none!important}
  #family-plan #days-exclusive .shell .group .line[data-task]{
    margin:0 13px;min-height:60px;border-radius:0;border:0;border-bottom:1px solid var(--line);
    grid-template-columns:21px minmax(0,1fr) 28px;grid-template-rows:auto;gap:0 8px;
@@ -1851,7 +1846,6 @@ dialog.mobile-add::backdrop{background:#173c3360}
  #family-plan #days-exclusive .shell .group .line[data-task] .card-tools button{padding:7px 5px;min-height:39px;background:#e0ebe3;color:#1b4235;border-radius:8px;font-size:13px;overflow-wrap:anywhere}
  #family-plan #days-exclusive .shell .group .line[data-task] .card-tools .task-trash{color:#a53522;background:#fae4db}
  #family-plan #days-exclusive .shell .group .line[data-task] .card-tools .save-edit{color:white;background:#194935}
- #family-plan #days-exclusive .shell .group .extra{border:none}
  #family-plan #days-exclusive .shell .m-cats{display:none}
  @media(max-width:865px){
   #family-plan #days-exclusive.folio .paint span{display:none}
@@ -1869,7 +1863,7 @@ dialog.mobile-add::backdrop{background:#173c3360}
   #family-plan #days-exclusive .shell .paint>svg{width:16px}
   #family-plan #days-exclusive .shell .tray{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:14px}
   #family-plan #days-exclusive .shell .m-cats{display:grid;margin:0 var(--pad) 10px;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-  #family-plan #days-exclusive .shell .tray:not(.is-history) .group:not(.selected){display:none!important}
+  #family-plan #days-exclusive .shell .tray:not(.is-history) .group{scroll-margin-top:10px}
   #family-plan #days-exclusive .shell .group .line[data-task]{min-height:50px;grid-template-columns:25px minmax(0,1fr) 38px;padding:4px 0;margin:0 10px 0 14px;gap:7px}
   #family-plan #days-exclusive .shell .group .line[data-task]>button.task-star.pin{width:39px;height:44px}
   #family-plan #days-exclusive .shell .group .line[data-task] .task-copy button.card-title{min-height:44px;font-size:15px!important}
@@ -4361,7 +4355,7 @@ const dayStudio=(()=>{
  const themeNames={lake:'Альпийское утро',gold:'Золотая ночь',folio:'За чашкой кофе'};
  const themeKey=key+'-day-theme';
  const themeRead=()=>{try{const v=localStorage.getItem(themeKey);if(Object.hasOwn(themeNames,v))return v}catch{}return 'lake'};
- let theme=themeRead(),active=0,history=false,focusId='',expanded=new Set(),lastAdd=null,noticed='',cloud=null;
+ let theme=themeRead(),active=0,history=false,focusId='',lastAdd=null,noticed='',cloud=null;
  const groupOf=r=>[0,1,2].includes(r.dayTopic)?r.dayTopic:recognize(r.title);
  const host=element('div',''),shell=element('div','shell');
  host.id='days-exclusive';host.append(shell);paper.before(host);
@@ -4461,7 +4455,7 @@ const dayStudio=(()=>{
  };
  const tabs=tabNames.map((name,i)=>{
   const button=action('area',svg(['sun','calendar','send'][i])+'<span>'+name+'</span>',name,()=>{
-   history=false;expanded.clear();active=0;focusId='';lastAdd=null;noticed='';if(!editing())topic.value='auto';
+   history=false;active=0;focusId='';lastAdd=null;noticed='';if(!editing())topic.value='auto';
    dayButtons[i].click();
    if(editing())resumeEntry();
   });find('.choices').append(button);return button
@@ -4519,7 +4513,7 @@ const dayStudio=(()=>{
   try{commitList([...batch,...rows],readRecovery())}catch(e){noticed=e.message;leaveEntry();paintFeedback();return}
   onlyStars=false;starFilter.setAttribute('aria-pressed','false');
   lastAdd={batch,snapshot:JSON.stringify(batch)};lastDayCheck=null;activeCard=null;
-  focusId=batch[0].copyId;active=groupOf(batch[0]);expanded.add(active);
+  focusId=batch[0].copyId;active=groupOf(batch[0]);
   entry.value='';topic.value='auto';actor.value='';noticed='';
   leaveEntry();
   render();
@@ -4582,31 +4576,26 @@ const dayStudio=(()=>{
   Array.from(paper.children).forEach((col,k)=>{
    if(col.tagName!=='SECTION')return;
    col.classList.add('group');col.classList.toggle('selected',active===k);col.dataset.k=String(k);
-   col.querySelectorAll(':scope > .group-head,:scope > .extra,:scope > .free').forEach(node=>node.remove());
+   col.querySelectorAll(':scope > .group-head,:scope > .free').forEach(node=>node.remove());
    const entries=[...col.querySelectorAll(':scope > .line[data-task]')];
    const name=topics[k],n=entries.length;
    const cat=action('mini',(theme==='lake'?'<span class="cover-img"></span>':svg(groupIcon(k)))+'<span class="mob-name">'+name+' <b>'+n+'</b></span>',name+' · '+n,()=>{
     if(editing()){chooseTopic(k);return}
-    active=k;paintGroups()
+    // The cards are shortcuts to the three full lists. In the editor they pick a topic.
+    active=k;
+    for(const button of mobile.children)button.setAttribute('aria-pressed',String(button===cat));
+    for(const group of paper.querySelectorAll(':scope > section.group'))group.classList.toggle('selected',group===col);
+    col.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
    });
    cat.dataset.k=String(k);cat.setAttribute('aria-pressed',String(k===active));mobile.append(cat);
    col.prepend(makeHead(k,name,n));
    if(!n)col.append(action('free screen',svg('plus')+'Добавить дело','Добавить дело в «'+name+'»',()=>quick(k)));
-   const all=expanded.has(k);
-   entries.forEach((line,i)=>{
+   entries.forEach(line=>{
     const item=rows[Number(line.dataset.task)];
-    line.classList.toggle('day-fold',i>=3&&!all&&activeCard!==item&&!openSteps.has(item.copyId));
     line.classList.toggle('in-focus',theme==='gold'&&focusId===item.copyId);
     const star=line.querySelector('.task-star');
     if(star&&star.parentElement!==line){star.classList.add('pin');line.append(star)}
    });
-   if(n>3){
-    const label=all?'Свернуть':'Ещё '+(n-3);
-    const more=action('extra screen',label+svg(all?'up':'down'),label+' · '+name,()=>{
-     if(all)expanded.delete(k);else expanded.add(k);paintGroups()
-    });
-    more.setAttribute('aria-expanded',String(all));col.append(more)
-   }
   })
  }
  function paint(){

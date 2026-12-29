@@ -1,4 +1,4 @@
-const prefix='family-day-'+self.registration.scope+'-',cacheName=prefix+'3f55b8ad9c4def64';
+const prefix='family-day-'+self.registration.scope+'-',cacheName=prefix+'06943f2f34ad9468';
 const files=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./jsQR.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
