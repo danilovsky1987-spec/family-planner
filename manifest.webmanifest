@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Семейный задачник",
-  "short_name": "Мой день",
+  "name": "Мой задачник",
+  "short_name": "Мой задачник",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

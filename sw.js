@@ -1,5 +1,5 @@
-const prefix='family-day-'+self.registration.scope+'-',cacheName=prefix+'ae016dc72d4ebd06';
-const release='ae016dc72d4ebd06';
+const prefix='family-day-'+self.registration.scope+'-',cacheName=prefix+'bf25b9277050abaf';
+const release='bf25b9277050abaf';
 const files=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./jsQR.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
