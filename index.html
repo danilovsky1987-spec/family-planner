@@ -1913,6 +1913,127 @@ dialog.mobile-add::backdrop{background:#173c3360}
  #family-plan #days-exclusive .shell .tray .group>.group-head{font-family:'HomeDo Inter','Segoe UI',sans-serif}
 }
 
+/* The same field, navigation and category buttons form a single editor on a phone. */
+#family-plan #days-exclusive .shell .entry-head,
+#family-plan #days-exclusive .shell button.clear-entry{display:none}
+@media screen {
+ #family-plan #days-exclusive .shell[data-entry]{
+  --pad:12px;--entry-gap:8px;--entry-banner:80px;--entry-card:75px;
+  position:fixed;inset:var(--entry-top,0px) 0 auto;z-index:1000;
+  height:var(--entry-height,100dvh);min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:0 0 max(84px,env(safe-area-inset-bottom));gap:var(--entry-gap);
+  background:var(--base);box-shadow:none;border-radius:0;overflow-anchor:none;
+ }
+ #family-plan #days-exclusive .shell[data-entry] :is(.scenery,.note-heading,.topic,.tray,.day-tail,.feedback,.stat,.star-view){display:none!important}
+ #family-plan #days-exclusive .shell[data-entry] :is(.intro,.write){display:contents!important}
+ #family-plan #days-exclusive .shell[data-entry] .entry-head{
+  order:0;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  min-height:var(--entry-banner);flex:none;padding:3px calc(var(--pad) + 3px);color:white;
+  background:linear-gradient(90deg,#061f1add,transparent 92%),linear-gradient(0deg,#0d221f62,transparent 80%),var(--lake-image) 56% 47%/cover no-repeat;
+ }
+ #family-plan #days-exclusive.gold .shell[data-entry] .entry-head{background:linear-gradient(90deg,#061222e8,transparent),var(--night-image) center 45%/cover no-repeat}
+ #family-plan #days-exclusive.folio .shell[data-entry] .entry-head{background:linear-gradient(90deg,#2e1c10e0,transparent),var(--folio-image) center 46%/cover no-repeat}
+ #family-plan #days-exclusive .shell[data-entry] .entry-head h2{
+  font:400 32px/1.1 Georgia,serif;letter-spacing:-.046em;text-align:left;margin:2px 0 0;
+  border:0;padding:0;background:none;color:inherit;
+ }
+ #family-plan #days-exclusive .shell[data-entry] .entry-head .overline{
+  display:flex;gap:6px;align-items:center;font-size:10px;letter-spacing:.065em;font-weight:600;margin:0;color:#fff3d8;
+ }
+ #family-plan #days-exclusive .shell[data-entry] .entry-head .overline svg{width:15px;height:15px}
+ #family-plan #days-exclusive .shell[data-entry] .fold-entry{
+  border:1px solid #ffffff66;color:#fff;background:#10221ed9;
+  padding:0 12px;border-radius:24px;min-height:44px;min-width:44px;gap:4px;font-weight:550;font-size:13px;
+ }
+ #family-plan #days-exclusive .shell[data-entry] .day-toolbar{
+  display:block;order:1;margin:calc(0px - var(--entry-gap)) var(--pad) 0;min-height:44px;flex:none;
+ }
+ #family-plan #days-exclusive .shell[data-entry] .day-toolbar nav.choices{display:flex;gap:4px;justify-content:space-between}
+ #family-plan #days-exclusive .shell[data-entry] .day-toolbar nav.choices button{
+  font-size:clamp(11.5px,3.4vw,13px);flex:0 1 auto;letter-spacing:-.023em;line-height:1.15;
+  min-height:44px;padding:0 2px;border:0;border-radius:0;
+ }
+ #family-plan #days-exclusive .shell[data-entry] .choices button svg{display:none}
+ #family-plan #days-exclusive .shell[data-entry] .write .writing{
+  display:flex;order:2;flex:none;align-items:center;margin:0 var(--pad);padding:4px 7px 4px 13px;
+  gap:9px;color:var(--day-accent);background:var(--paper);border-radius:15px;box-shadow:inset 0 0 0 1px var(--line)
+ }
+ #family-plan #days-exclusive .shell[data-entry] .write .writing:focus-within{box-shadow:inset 0 0 0 1.7px var(--day-accent)}
+ #family-plan #days-exclusive .shell[data-entry] .write .writing textarea{
+  padding:11px 0;min-height:44px;height:44px;font-size:16px;line-height:22px;background:none;
+  resize:none;caret-color:var(--day-accent);outline:none;overflow-y:auto;scrollbar-width:none;
+ }
+ #family-plan #days-exclusive.folio .shell[data-entry] .write .writing textarea{height:54px;padding-block:5px}
+ #family-plan #days-exclusive .shell[data-entry] button.clear-entry{
+  display:inline-flex;min-height:44px;min-width:42px;color:var(--hint);border-radius:12px
+ }
+ #family-plan #days-exclusive .shell[data-entry] .m-cats{
+  display:grid;order:3;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 var(--pad);flex:none;
+ }
+ #family-plan #days-exclusive .shell[data-entry] .m-cats button{
+  position:relative;min-height:var(--entry-card);gap:1px;padding:3px 2px 6px;border-radius:15px;
+ }
+ #family-plan #days-exclusive .shell[data-entry] .m-cats .cover-img{width:48px}
+ #family-plan #days-exclusive .shell[data-entry] .m-cats button[aria-pressed=true]:after{
+  content:"✓";position:absolute;right:6px;top:6px;font-size:11px;font-weight:650;
+  width:16px;line-height:16px;border-radius:50%;background:var(--day-accent);color:var(--reverse)
+ }
+ #family-plan #days-exclusive .shell[data-entry] .write .write-controls{
+  order:4;display:flex;flex:none;gap:8px;align-items:center;flex-wrap:nowrap;border:0;padding:0;margin:0 var(--pad)
+ }
+ #family-plan #days-exclusive .shell[data-entry] .write .actor{min-height:44px;font-size:16px;max-width:42%}
+ #family-plan #days-exclusive .shell[data-entry] .write .write-controls .put{
+  flex:1;min-height:46px;gap:6px;font-size:16px;font-weight:600;padding:0 8px;border-radius:14px
+ }
+ #family-plan #days-exclusive .shell:is([data-entry=short],[data-entry=small]){
+  --entry-banner:56px;--entry-gap:6px;--entry-card:50px;
+ }
+ #family-plan #days-exclusive .shell:is([data-entry=short],[data-entry=small]) .entry-head h2{font-size:25px;margin-top:0}
+ #family-plan #days-exclusive .shell:is([data-entry=short],[data-entry=small]) .write .writing{padding-block:1px}
+ #family-plan #days-exclusive .shell:is([data-entry=short],[data-entry=small]) .m-cats button{
+  flex-direction:row;padding:2px;gap:4px;border-radius:13px;
+ }
+ #family-plan #days-exclusive .shell:is([data-entry=short],[data-entry=small]) .m-cats .cover-img{width:33px}
+ #family-plan #days-exclusive .shell:is([data-entry=short],[data-entry=small]) .m-cats button[aria-pressed=true]:after{display:none}
+ #family-plan #days-exclusive .shell[data-entry=small]{
+  --entry-banner:46px;--entry-gap:4px;--entry-card:44px;
+ }
+ #family-plan #days-exclusive .shell[data-entry=small] .entry-head{padding-block:1px}
+ #family-plan #days-exclusive .shell[data-entry=small] .entry-head .overline{display:none}
+ /* On short screens the fold button shares the input row. Keep the bottom clear. */
+ #family-plan #days-exclusive .shell[data-entry].low-entry .day-toolbar{margin-top:0}
+ #family-plan #days-exclusive .shell[data-entry].low-entry .entry-head{
+  position:absolute;top:49px;right:var(--pad);min-height:44px;padding:0;background:none;
+ }
+ #family-plan #days-exclusive .shell[data-entry].low-entry .entry-head>div,
+ #family-plan #days-exclusive .shell[data-entry].low-entry .fold-entry span{display:none}
+ #family-plan #days-exclusive .shell[data-entry].low-entry .fold-entry{
+  background:var(--quiet);color:var(--day-accent);border:none;padding:0;
+ }
+ #family-plan #days-exclusive .shell[data-entry].low-entry .write .writing{margin-right:calc(var(--pad) + 50px)}
+ #family-plan #days-exclusive .shell[data-entry].low-entry .write .writing textarea{min-height:44px;height:44px;padding-block:11px}
+ #family-plan #days-exclusive .shell[data-entry].low-entry .write .writing>svg{display:none}
+ @media(min-width:671px){
+  #family-plan #days-exclusive .shell[data-entry].low-entry{
+   display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:44px 46px;column-gap:0;
+  }
+  #family-plan #days-exclusive .shell[data-entry].low-entry .day-toolbar{grid-area:1/1}
+  #family-plan #days-exclusive .shell[data-entry].low-entry .write .writing{grid-area:2/1}
+  #family-plan #days-exclusive .shell[data-entry].low-entry .m-cats{grid-area:1/2;margin-left:0}
+  #family-plan #days-exclusive .shell[data-entry].low-entry .write .write-controls{grid-area:2/2;margin-left:0}
+  #family-plan #days-exclusive .shell[data-entry].low-entry .entry-head{
+   position:static;grid-area:2/1;justify-self:end;align-self:center;margin-right:var(--pad)
+  }
+ }
+ @media(max-width:365px){
+  #family-plan #days-exclusive .shell[data-entry]{--pad:9px}
+  #family-plan #days-exclusive .shell[data-entry] .fold-entry span{display:none}
+  #family-plan #days-exclusive .shell[data-entry] .day-toolbar nav.choices button{padding:0;font-size:11.5px}
+  #family-plan #days-exclusive .shell:is([data-entry=short],[data-entry=small]) .m-cats .cover-img{width:25px}
+  #family-plan #days-exclusive .shell[data-entry] .write .write-controls .put{font-size:14px}
+ }
+}
+
 </style>
 <script>
 (()=>{
@@ -4259,6 +4380,79 @@ const dayStudio=(()=>{
  shell.append(top,write,toolbar,feedback,mobile,dates,tail);tail.append(footer);
  const find=s=>shell.querySelector(s);
  const picker=find('.paint select'),archive=find('.archive'),topic=find('.topic select'),entry=find('textarea'),actor=find('.actor');
+ // Keep one live textarea. Moving or replacing it during focus closes the iOS keyboard.
+ const phone=matchMedia('(max-width:670px), (pointer:coarse) and (max-width:950px) and (max-height:500px)');
+ const view=window.visualViewport;
+ const compactHead=element('div','entry-head screen'),compactDate=element('span','');
+ compactHead.innerHTML='<div><p class="overline">'+svg('sunrise')+'</p><h2>Мой день</h2></div>';
+ compactHead.querySelector('p').append(compactDate);
+ const fold=action('fold-entry',svg('down')+'<span>Свернуть</span>','Свернуть ввод',()=>leaveEntry());
+ const erase=action('clear-entry','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>','Очистить поле',()=>{
+  entry.value='';updateHint();resumeEntry()
+ });
+ compactHead.append(fold);shell.prepend(compactHead);find('.writing').append(erase);
+ const editing=()=>shell.hasAttribute('data-entry');
+ let drawing=0,hold=false;
+ function fitEntry(){
+  if(!editing())return;
+  if(!phone.matches||mode!==5||history){leaveEntry(false);return}
+  const height=Math.floor(view?.height||innerHeight);
+  // Safari can float its address chip and toolbar inside the visible area.
+  // Leave space at the bottom even when it reports the full keyboard gap.
+  shell.style.setProperty('--entry-height',height+'px');
+  shell.style.setProperty('--entry-top',Math.max(0,view?.offsetTop||0)+'px');
+  shell.dataset.entry=height<358?'small':height<426?'short':'full';
+  shell.classList.toggle('low-entry',height<336);
+ }
+ function queueFit(){
+  if(editing()&&!drawing)drawing=requestAnimationFrame(()=>{drawing=0;fitEntry()})
+ }
+ function enterEntry(){
+  if(!phone.matches||mode!==5||history||editing())return;
+  shell.dataset.entry='full';shell.scrollTop=0;
+  fitEntry();updateHint();
+  view?.addEventListener('resize',queueFit);view?.addEventListener('scroll',queueFit);
+  window.addEventListener('resize',queueFit);
+ }
+ function leaveEntry(blur=true){
+  if(!editing())return;
+  delete shell.dataset.entry;shell.classList.remove('low-entry');hold=false;
+  view?.removeEventListener('resize',queueFit);view?.removeEventListener('scroll',queueFit);
+  window.removeEventListener('resize',queueFit);
+  if(drawing)cancelAnimationFrame(drawing);drawing=0;
+  shell.style.removeProperty('--entry-height');shell.style.removeProperty('--entry-top');
+  if(blur&&shell.contains(document.activeElement))document.activeElement.blur();
+  shell.scrollTop=0;
+  for(const cat of mobile.children)cat.setAttribute('aria-pressed',String(Number(cat.dataset.k)===active));
+  updateHint()
+ }
+ function resumeEntry(){entry.focus({preventScroll:true});queueFit()}
+ function chooseTopic(k){
+  const value=String(k);
+  topic.value=topic.value===value?'auto':value;
+  updateHint();resumeEntry()
+ }
+ // A tap on a category, a tab or Add must finish before a blur can fold the form.
+ entry.addEventListener('focus',enterEntry);
+ shell.addEventListener('pointerdown',e=>{
+  if(editing()&&e.target.closest('button,select'))hold=true
+ },true);
+ shell.addEventListener('mousedown',e=>{
+  if(editing()&&e.target.closest('button'))e.preventDefault()
+ });
+ const stopHold=()=>{hold=false};
+ shell.addEventListener('click',stopHold,true);
+ shell.addEventListener('pointercancel',stopHold,true);
+ shell.addEventListener('pointerup',()=>{if(hold)setTimeout(stopHold,350)});
+ shell.addEventListener('focusout',()=>{
+  if(editing())setTimeout(()=>{
+   if(editing()&&!hold&&!shell.contains(document.activeElement))leaveEntry()
+  },0)
+ });
+ actor.addEventListener('change',()=>{if(editing()&&actor.value)resumeEntry()});
+ shell.addEventListener('keydown',e=>{
+  if(editing()&&e.key==='Escape'){e.preventDefault();leaveEntry()}
+ });
  for(const [id,name] of Object.entries(themeNames))picker.add(new Option(name,id));
  picker.onchange=()=>{
   theme=picker.value;noticed='';
@@ -4267,8 +4461,9 @@ const dayStudio=(()=>{
  };
  const tabs=tabNames.map((name,i)=>{
   const button=action('area',svg(['sun','calendar','send'][i])+'<span>'+name+'</span>',name,()=>{
-   history=false;expanded.clear();active=0;focusId='';lastAdd=null;noticed='';topic.value='auto';
+   history=false;expanded.clear();active=0;focusId='';lastAdd=null;noticed='';if(!editing())topic.value='auto';
    dayButtons[i].click();
+   if(editing())resumeEntry();
   });find('.choices').append(button);return button
  });
  archive.onclick=()=>{history=!history;noticed='';paint()};
@@ -4296,6 +4491,13 @@ const dayStudio=(()=>{
   entry.rows=journal?3:Math.min(4,entry.value.split('\n').length);
   entry.setAttribute('enterkeyhint',journal?'enter':'done');
   actor.hidden=dayPage!==2;write.classList.toggle('for-team',dayPage===2);
+  if(editing()){
+   compactDate.textContent=blendDate.textContent;
+   erase.hidden=!entry.value;
+   const selected=kinds.size===1?[...kinds][0]:kinds.size?-1:topic.value==='auto'?0:Number(topic.value);
+   for(const cat of mobile.children)cat.setAttribute('aria-pressed',String(Number(cat.dataset.k)===selected));
+   find('.put span').textContent=(dayPage===2?'Поручить':'Добавить')+(list.length>1?' · '+list.length:'')
+  }
  }
  entry.oninput=topic.onchange=updateHint;
  entry.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&(e.ctrlKey||e.metaKey||theme!=='folio'&&!e.shiftKey)){e.preventDefault();submit()}};
@@ -4314,15 +4516,16 @@ const dayStudio=(()=>{
    if(topic.value!=='auto')item.dayTopic=Number(topic.value);
    return item
   });
-  try{commitList([...batch,...rows],readRecovery())}catch(e){noticed=e.message;paintFeedback();return}
+  try{commitList([...batch,...rows],readRecovery())}catch(e){noticed=e.message;leaveEntry();paintFeedback();return}
   onlyStars=false;starFilter.setAttribute('aria-pressed','false');
   lastAdd={batch,snapshot:JSON.stringify(batch)};lastDayCheck=null;activeCard=null;
   focusId=batch[0].copyId;active=groupOf(batch[0]);expanded.add(active);
   entry.value='';topic.value='auto';actor.value='';noticed='';
+  leaveEntry();
   render();
-  if(matchMedia('(max-width:670px)').matches)entry.blur();else entry.focus()
+  if(phone.matches)entry.blur();else entry.focus()
  }
- function quick(k){topic.value=String(k);active=k;updateHint();entry.focus();entry.scrollIntoView({block:'nearest'})}
+ function quick(k){topic.value=String(k);active=k;updateHint();entry.focus();if(!editing())entry.scrollIntoView({block:'nearest'})}
  function paintFeedback(){
   feedback.replaceChildren();feedback.hidden=true;
   if(history)return;
@@ -4382,7 +4585,10 @@ const dayStudio=(()=>{
    col.querySelectorAll(':scope > .group-head,:scope > .extra,:scope > .free').forEach(node=>node.remove());
    const entries=[...col.querySelectorAll(':scope > .line[data-task]')];
    const name=topics[k],n=entries.length;
-   const cat=action('mini',(theme==='lake'?'<span class="cover-img"></span>':svg(groupIcon(k)))+'<span class="mob-name">'+name+' <b>'+n+'</b></span>',name+' · '+n,()=>{active=k;paintGroups()});
+   const cat=action('mini',(theme==='lake'?'<span class="cover-img"></span>':svg(groupIcon(k)))+'<span class="mob-name">'+name+' <b>'+n+'</b></span>',name+' · '+n,()=>{
+    if(editing()){chooseTopic(k);return}
+    active=k;paintGroups()
+   });
    cat.dataset.k=String(k);cat.setAttribute('aria-pressed',String(k===active));mobile.append(cat);
    col.prepend(makeHead(k,name,n));
    if(!n)col.append(action('free screen',svg('plus')+'Добавить дело','Добавить дело в «'+name+'»',()=>quick(k)));
@@ -4448,6 +4654,7 @@ const dayStudio=(()=>{
   paintFeedback();updateHint();
  }
  function mount(daily){
+  if(!daily)leaveEntry();
   host.hidden=!daily;
   if(daily){
    if(paper.parentNode!==shell){
